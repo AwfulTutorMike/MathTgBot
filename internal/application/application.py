@@ -1,6 +1,7 @@
+from internal.domain.model.value_object import Difficulty
 from internal.domain.service.generators.generator import Generator
 from internal.domain.service.solvers.simple_solver import SimpleSolver
-from internal.domain.model.value_object import Difficulty
+
 
 class Application:
     def __init__(self, generator: Generator, solver: SimpleSolver):

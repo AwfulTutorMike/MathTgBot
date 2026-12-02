@@ -14,6 +14,7 @@ except ImportError:
 # ФИКСТУРЫ
 # =========================================================
 
+
 @pytest.fixture
 def solver() -> SimpleSolver:
     """Создает экземпляр SimpleSolver с уровнем сложности EASY."""
@@ -29,6 +30,7 @@ def hard_solver() -> SimpleSolver:
 # =========================================================
 # ТЕСТЫ К КЛАССУ SIMPLE SOLVER
 # =========================================================
+
 
 class TestSimpleSolver:
     # -------------------------------------------------------------
@@ -84,7 +86,6 @@ class TestSimpleSolver:
 
     def test_solve_hard_float_division(self, hard_solver: SimpleSolver):
         assert hard_solver.solve("5 / 2 + 3") == "5.5"
-
 
     def test_solve_negative_result(self, solver: SimpleSolver):
         assert solver.solve("2 - 10 + 3") == "-5"
