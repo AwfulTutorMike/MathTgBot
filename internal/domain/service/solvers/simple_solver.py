@@ -9,8 +9,8 @@ from internal.domain.model.value_object import Difficulty
 
 
 class SimpleSolver:
-    def __init__(self):
-        pass
+    def __init__(self, difficult: Difficulty):
+        self.difficult = difficult
 
     def solve(self, problem: str, difficult: Difficulty) -> str:
         problem = problem.split()
