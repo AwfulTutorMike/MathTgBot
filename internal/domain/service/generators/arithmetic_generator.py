@@ -21,16 +21,37 @@ class ArithmeticGenerator(Generator):
 
     def generate(self, difficulty: Difficulty) -> str:
         if difficulty not in self.operations:
-            raise DifficultNotSetError("This difficulty operators already set")
+            raise DifficultNotSetError("This difficulty operators not set")
 
-        left = randint(self.start_range, self.end_range)
-        right = randint(self.start_range, self.end_range)
+        if difficulty == Difficulty.EASY:
+            count = 3
+        elif difficulty == Difficulty.MEDIUM:
+            count = 5
+        elif difficulty == Difficulty.HARD:
+            count = 8
+        else:
+            count = 3
 
-        op = choice(self.operations[difficulty])
+        last_num = randint(self.start_range, self.end_range)
+        expression = str(last_num)
 
-        while op == "/" and (
-            difficulty != Difficulty.HARD and left % right != 0 or right == 0
-        ):
-            right = randint(self.start_range, self.end_range)
+        for i in range(count - 1):
+            op = choice(self.operations[difficulty])
 
-        return f"{left} {op} {right}"
+            if difficulty == Difficulty.EASY and op == "*":
+                next_num = randint(self.start_range, self.start_range + 10)
+            elif difficulty == Difficulty.MEDIUM and op == "*":
+                next_num = randint(self.start_range, self.start_range + 20)
+            else:
+                next_num = randint(self.start_range, self.end_range)
+
+            while op == "/" and (
+                    next_num == 0
+                    or (difficulty != Difficulty.HARD and last_num % next_num != 0)
+            ):
+                next_num = randint(self.start_range, self.end_range)
+
+            expression += f" {op} {next_num}"
+            last_num = next_num
+
+        return expression
