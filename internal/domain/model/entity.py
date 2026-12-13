@@ -10,6 +10,9 @@ class User:
     name: str
     surname: str
 
+    def __hash__(self):
+        return self.tg_id
+
 
 @dataclass
 class Attempt:
