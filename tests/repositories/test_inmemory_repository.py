@@ -4,14 +4,14 @@ from internal.repository.inmemory_repository import InmemoryRepository
 from internal.domain.model.entity import User, Attempt
 from internal.domain.model.value_object import Verdict
 from time import time
-from datetime import datetime
+from datetime import datetime, UTC
 
 
 
 
 def test_reg_user():
     imr = InmemoryRepository()
-    user = User(123, "Ivan", "None")
+    user = User(123, "Ivan", datetime.now(UTC))
     imr.registrate_user(user)
     expected = user
 
@@ -19,12 +19,12 @@ def test_reg_user():
 
 def test_score_user_try():
     imr = InmemoryRepository()
-    user = User(123, "Ivan", "None")
+    user = User(123, "Ivan", datetime.now(UTC))
     epoch_time = time()
     dt = datetime.fromtimestamp(epoch_time)
     attempt = Attempt(123, user, Verdict.OK, dt, "1+2", "3")
     imr.registrate_user(user)
-    imr.score_user_try(user, attempt)
+    imr.score_user_try(attempt)
     expected = 1
 
     assert len(imr.data[user]) == expected

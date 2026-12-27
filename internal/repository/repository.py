@@ -7,7 +7,7 @@ class Repository(ABC):
         pass
 
     @abstractmethod
-    def score_user_try(self, user: User, attempt: Attempt):
+    def score_user_try(self, attempt: Attempt):
         pass
 
     @abstractmethod

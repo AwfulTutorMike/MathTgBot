@@ -8,8 +8,8 @@ class InmemoryRepository(Repository):
     def registrate_user(self, user: User):
         self.data[user] = []
 
-    def score_user_try(self, user: User, attempt: Attempt):
-        self.data[user].append(attempt)
+    def score_user_try(self, attempt: Attempt):
+        self.data[attempt.user].append(attempt)
 
     def get_user_tries(self, user: User) -> list[Attempt]:
         return self.data[user]
